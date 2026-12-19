@@ -25,6 +25,13 @@
       "command": "npx",
       "args": ["-y", "excalidraw-mcp"]
     },
+    "gmail": {
+      "transport": "http",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer ${GMAIL_ACCESS_TOKEN}"
+      }
+    },
     "langfuse": {
       "transport": "http",
       "url": "https://cloud.langfuse.com/api/public/mcp",
