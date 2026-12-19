@@ -16,6 +16,13 @@
     }
   },
   "mcpServers": {
+    "calendar": {
+      "transport": "http",
+      "url": "https://calendarmcp.googleapis.com/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer ${GOOGLE_CALENDAR_ACCESS_TOKEN}"
+      }
+    },
     "context7": {
       "transport": "http",
       "url": "https://mcp.context7.com/mcp"
