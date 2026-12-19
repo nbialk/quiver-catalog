@@ -1,6 +1,19 @@
 {
   "version": 1,
   "skills": {
+    "better-interface": { "source": "github:jakubkrehel/skills/skills/better-interface", "group": "design" },
+    "better-accessibility": { "source": "github:jakubkrehel/skills/skills/better-accessibility", "group": "design" },
+    "better-layout": { "source": "github:jakubkrehel/skills/skills/better-layout", "group": "design" },
+    "better-writing": { "source": "github:jakubkrehel/skills/skills/better-writing", "group": "design" },
+    "better-typography": { "source": "github:jakubkrehel/skills/skills/better-typography", "group": "design" },
+    "better-colors": { "source": "github:jakubkrehel/skills/skills/better-colors", "group": "design" },
+    "better-ui": { "source": "github:jakubkrehel/skills/skills/better-ui", "group": "design" },
+    "better-motion": { "source": "github:jakubkrehel/skills/skills/better-motion", "group": "design" },
+    "interface-review": { "source": "github:jakubkrehel/skills/skills/interface-review", "group": "design" },
+    "emil-design-eng": { "source": "github:emilkowalski/skills/skills/emil-design-eng", "group": "design" },
+    "animate": { "source": "github:emilkowalski/skills/skills/animate", "group": "design" },
+    "choreograph": { "source": "github:emilkowalski/skills/skills/choreograph", "group": "design" },
+    "review-animations": { "source": "github:emilkowalski/skills/skills/review-animations", "group": "design" },
     "agent-browser": {
       "source": "github:vercel-labs/agent-browser/skills/agent-browser#main",
       "group": "general",
@@ -22,7 +35,7 @@
       "description": "Rewrite AI-sounding text so it reads naturally without changing what it says. Use when editing or reviewing prose for inflated claims, sales language, vague sources, repetitive structure, stock AI words, passive voice, filler, or chatbot artifacts. Based on Wikipedia's \"Signs of AI writing.\""
     },
     "impeccable": {
-      "source": "github:pbakaus/impeccable/.pi/skills/impeccable#main",
+      "source": "github:pbakaus/impeccable/.opencode/skills/impeccable#main",
       "group": "design",
       "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a frontend interface. Covers websites, landing pages, dashboards, product UI, app shells, components, forms, settings, onboarding, and empty states. Handles UX review, visual hierarchy, information architecture, cognitive load, accessibility, performance, responsive behavior, theming, anti-patterns, typography, fonts, spacing, layout, alignment, color, motion, micro-interactions, UX copy, error states, edge cases, i18n, and reusable design systems or tokens. Also use for bland designs that need to become bolder or more delightful, loud designs that should become quieter, live browser iteration on UI elements, or ambitious visual effects that should feel technically extraordinary. Not for backend-only or non-UI tasks."
     },
