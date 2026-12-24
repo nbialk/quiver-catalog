@@ -1,34 +1,71 @@
-import type { Plugin } from "@opencode-ai/plugin";
+import { execFile } from "node:child_process";
+import { delimiter, dirname, isAbsolute } from "node:path";
+import { promisify } from "node:util";
+import { Plugin } from "@opencode/plugin";
 
-// RTK OpenCode plugin. All rewrite logic lives in `rtk rewrite`, which keeps
-// this adapter aligned with the installed RTK version.
-export const RtkOpenCodePlugin: Plugin = async ({ $ }) => {
+const exec = promisify(execFile);
+const limits = { timeout: 5000, maxBuffer: 1024 * 1024 };
+
+// RTK may request a permission check (exit 3) and still supply a rewrite.
+// OpenCode evaluates permissions on the actual rewritten command.
+async function rewrite(binary: string, command: string): Promise<string> {
   try {
-    await $`which rtk`.quiet();
-  } catch {
-    console.warn("[rtk] rtk binary not found in PATH - plugin disabled");
-    return {};
+    const { stdout } = await exec(binary, ["rewrite", command], limits);
+    return stdout.trim();
+  } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      error.code === 3 &&
+      "stdout" in error &&
+      typeof error.stdout === "string"
+    )
+      return error.stdout.trim();
+    return "";
   }
+}
 
-  return {
-    "tool.execute.before": async (input, output) => {
-      const tool = String(input?.tool ?? "").toLowerCase();
-      if (tool !== "bash" && tool !== "shell") return;
-      const args = output?.args;
-      if (!args || typeof args !== "object") return;
-
-      const command = (args as Record<string, unknown>).command;
-      if (typeof command !== "string" || !command) return;
-
+const adapter = (binary: string) =>
+  Plugin.define({
+    id: "rtk",
+    async setup(ctx) {
       try {
-        const result = await $`rtk rewrite ${command}`.quiet().nothrow();
-        const rewritten = String(result.stdout).trim();
-        if (rewritten && rewritten !== command) {
-          (args as Record<string, unknown>).command = rewritten;
-        }
+        await exec(binary, ["--version"], limits);
       } catch {
-        // Rewrite failures pass the original command through unchanged.
+        console.warn("[rtk] RTK unavailable. Run quiver-cli sync --install.");
+        return;
       }
+
+      // `rtk rewrite` emits commands like `rtk git status`. Resolve them to
+      // the same binary as the probe and rewrite, even with Homebrew on PATH.
+      if (isAbsolute(binary)) {
+        const bin = dirname(binary);
+        if (bin.includes(delimiter))
+          throw new Error("Invalid RTK bin directory");
+        await ctx.shell.hook("create.before", ({ env }) => {
+          const path = env.PATH ?? process.env.PATH;
+          env.PATH = path ? `${bin}${delimiter}${path}` : bin;
+        });
+      }
+
+      await ctx.tool.hook("execute.before", async ({ tool, input }) => {
+        if (tool !== "shell" && tool !== "bash") return;
+        if (!input || typeof input !== "object" || !("command" in input))
+          return;
+        const { command } = input;
+        if (typeof command !== "string" || !command.trim()) return;
+        const result = await rewrite(binary, command);
+        if (result) input.command = result;
+      });
     },
-  };
+  });
+
+export const withBinaries = (paths: Readonly<Record<string, string>>) => {
+  if (!paths.rtk || !isAbsolute(paths.rtk))
+    throw new Error("Expected a managed RTK path");
+  return adapter(paths.rtk);
 };
+
+// Older Quiver installations still load the adapter directly.
+export default adapter("rtk");

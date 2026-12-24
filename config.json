@@ -10,7 +10,15 @@
         {
           "command": "rtk",
           "versionArgs": ["--version"],
-          "latest": { "github": "rtk-ai/rtk" }
+          "latest": { "github": "rtk-ai/rtk" },
+          "managed": {
+            "assets": {
+              "darwin-arm64": "rtk-aarch64-apple-darwin.tar.gz",
+              "darwin-x64": "rtk-x86_64-apple-darwin.tar.gz",
+              "linux-arm64": "rtk-aarch64-unknown-linux-musl.tar.gz",
+              "linux-x64": "rtk-x86_64-unknown-linux-musl.tar.gz"
+            }
+          }
         }
       ]
     }

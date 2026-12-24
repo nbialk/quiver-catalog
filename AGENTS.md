@@ -40,6 +40,11 @@ index. Do not infer MCP or plugin dependencies from skill instructions.
   sources; review incoming changes before applying them.
 - `quiver-cli sync` - regenerate provider configs from `.agents/`; this does not
   accept content changes or update source provenance.
+- `quiver-cli sync --install` - restore the managed binaries pinned in
+  `quiver.lock` on a new machine and regenerate provider configs.
+- `quiver-cli check plugin:rtk` - check the OpenCode V2 adapter and RTK release.
+  Preview changes with `quiver-cli update plugin:rtk --dry-run` and apply with
+  `quiver-cli update plugin:rtk`. Review and commit the resulting pins.
 - `quiver-cli check` - report local content, provider shim and MCP tool drift
   without accepting new baselines.
 - `quiver-cli check <id> --accept` - explicitly accept reviewed local changes or
