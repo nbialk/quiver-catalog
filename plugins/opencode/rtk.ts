@@ -50,12 +50,19 @@ const adapter = (binary: string) =>
       }
 
       await ctx.tool.hook("execute.before", async ({ tool, input }) => {
-        if (tool !== "shell" && tool !== "bash") return;
+        if (!["shell", "bash"].includes(tool.toLowerCase())) return;
         if (!input || typeof input !== "object" || !("command" in input))
           return;
         const { command } = input;
         if (typeof command !== "string" || !command.trim()) return;
         const result = await rewrite(binary, command);
+        // RTK 1.4 can replace a workspace's lint script with a direct ESLint
+        // invocation, skipping the package manager and its configured tasks.
+        if (
+          /\b(?:pnpm\s+(?:run\s+)?|npm\s+run\s+)lint(?:\s|$)/.test(command) &&
+          /\brtk\s+lint(?:\s|$)/.test(result)
+        )
+          return;
         if (result) input.command = result;
       });
     },

@@ -52,6 +52,8 @@ if [ "$1" != "rewrite" ]; then echo "managed $*"; exit 0; fi
 case "$2" in
   "fail") echo "do not execute"; exit 1 ;;
   "ask") echo "rtk ask"; exit 3 ;;
+  "pnpm lint"|"pnpm run lint --fix"|"npm run lint") echo "rtk lint"; exit 3 ;;
+  "pnpm exec eslint .") echo "rtk lint ."; exit 3 ;;
   "rtk "*) exit 0 ;;
   *) printf 'rtk %s\\n' "$2" ;;
 esac
@@ -75,6 +77,11 @@ esac
   );
   for (const [tool, command, expected] of [
     ["shell", "git status", "rtk git status"],
+    ["Bash", "git status", "rtk git status"],
+    ["shell", "pnpm lint", "pnpm lint"],
+    ["shell", "pnpm run lint --fix", "pnpm run lint --fix"],
+    ["bash", "npm run lint", "npm run lint"],
+    ["bash", "pnpm exec eslint .", "rtk lint ."],
     ["bash", "ask", "rtk ask"],
     ["shell", "fail", "fail"],
     ["shell", "rtk git status", "rtk git status"],
